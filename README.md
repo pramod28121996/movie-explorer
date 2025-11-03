@@ -1,36 +1,139 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Movie Explorer 🎬
 
-## Getting Started
+A modern movie exploration application built with Next.js 16, Material UI, and TMDB API. Browse, search, and discover movies with a responsive and user-friendly interface.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Movie Browsing**: Browse through a vast collection of movies with infinite scrolling
+- **Search Functionality**: Real-time search for movies by title
+- **Filtering & Sorting**: Advanced filtering options and multiple sort criteria
+- **Movie Details**: Detailed view for each movie with comprehensive information
+- **Responsive Design**: Fully responsive layout that works on desktop, tablet, and mobile devices
+- **Server-Side Generation**: Optimized performance with SSG (Static Site Generation) and ISR (Incremental Static Regeneration)
+
+## 🛠️ Tech Stack
+
+- **Frontend Framework**: Next.js 16
+- **UI Library**: Material UI v7
+- **State Management**: React Context API
+- **Data Fetching**: TanStack React Query
+- **HTTP Client**: Axios
+- **Language**: TypeScript
+- **API**: TMDB (The Movie Database)
+
+## 📁 Feature based(Modular based) project architecture
+
+```
+src/
+├── app/                   # Next.js App Router components
+│   ├── components/        # UI components
+│   │   ├── Filter/
+│   │   │   ├── Filters.tsx     # Movie filtering component
+│   │   │   ├── SearchBar.tsx   # Search functionality
+│   │   │   └── SortSelect.tsx  # Sorting options
+│   │   ├── Movie/
+│   │   │   ├──  MovieContent.tsx  # Manage movie list with filters and sorting UI
+│   │   │   └──  MovieCard.tsx     # Individual movie card
+│   ├── layout.tsx         # Root layout to manage application design and theme
+│   └── page.tsx/          # Movie list page
+├── constant/              # Constants and API configurations
+├── customHooks/
+│   ├── useMovie.ts        # Fetch movies with infinite scrolling and client-side search filtering
+├── lib/                   # API client and utilities
+├── providers/             # React Context providers
+├── theme/                 # MUI theme customization
+└── types/                 # TypeScript type definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎯 Core Components
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### MovieCard Component
+- Displays movie poster, title, and basic information
+- Responsive grid layout
+- Click through to detailed view
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Filters Component
+- Filter movies by various criteria
+- Real-time filter application
+- Clear filter options
 
-## Learn More
+### SearchBar Component
+- Real-time search functionality
+- Debounced search implementation
+- Integration with TMDB API
 
-To learn more about Next.js, take a look at the following resources:
+## 🔄 State Management
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The application uses React Context API for managing:
+- Search queries
+- Filter states
+- Sorting preferences
+- Global UI state
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📡 API Integration
 
-## Deploy on Vercel
+- Uses TMDB API for movie data
+- Implemented with React Query for:
+  - Caching
+  - Auto-revalidation
+  - Optimistic updates
+  - Error handling
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ⚡ Performance Optimizations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Static Site Generation (SSG) for movie details pages
+- Incremental Static Regeneration (ISR) with 60s revalidation
+- Client-side data caching with React Query
+- Infinite scrolling for movie lists
+- Image optimization with Next.js Image component
+- Debounced search to minimize API calls
+
+## 🔧 Setup & Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/pramod28121996/movie-explorer.git
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Create a `.env.local` file with your TMDB API key:
+```env
+NEXT_PUBLIC_TMDB_API_KEY=your_api_key_here
+```
+
+4. Run the development server:
+```bash
+npm run dev
+```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## 🛡️ Error Handling
+
+- Global error boundary for React components
+- Next.js error pages for server-side errors
+- Graceful fallbacks for API failures
+- Loading states for better UX
+
+## 🎨 Theming
+
+- Customizable Material UI theme
+- Dark/Light mode support
+- Responsive breakpoints
+- Consistent styling across components
+
+## 📱 Responsive Design
+
+The application is fully responsive with breakpoints for:
+- Mobile devices (< 600px)
+- Tablets (600px - 960px)
+- Desktop (> 960px)
+
+---
+
+Built with ❤️ by Pramod Variya
+
