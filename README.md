@@ -7,7 +7,6 @@ A modern movie exploration application built with Next.js 16, Material UI, and T
 - **Movie Browsing**: Browse through a vast collection of movies with infinite scrolling
 - **Search Functionality**: Real-time search for movies by title
 - **Filtering & Sorting**: Advanced filtering options and multiple sort criteria
-- **Movie Details**: Detailed view for each movie with comprehensive information
 - **Responsive Design**: Fully responsive layout that works on desktop, tablet, and mobile devices
 - **Server-Side Generation**: Optimized performance with SSG (Static Site Generation) and ISR (Incremental Static Regeneration)
 
