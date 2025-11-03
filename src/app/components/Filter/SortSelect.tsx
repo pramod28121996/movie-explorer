@@ -9,7 +9,7 @@ const SortSelect: React.FC = () => {
   const { sortBy, setSortBy } = useFilterSortContext();
 
   return (
-    <FormControl size="small" sx={{ minWidth: 180 }}>
+    <FormControl size="small" fullWidth>
       <InputLabel id="sort-label">Sort by</InputLabel>
       <Select
         labelId="sort-label"

@@ -50,11 +50,51 @@ const MovieContent: React.FC = () => {
         </Typography>
       </Box>
 
-      <Box display="flex" flexWrap="wrap" alignItems="center" gap={2} mb={3}>
-        <SearchBar />
+      <Box
+        display="flex"
+        flexWrap="wrap"
+        alignItems="center"
+        gap={2}
+        mb={3}
+        sx={{ width: "100%" }}
+      >
+        <Grid
+          container
+          spacing={2}
+          sx={{ width: "100%", alignItems: "center" }}
+        >
+          <Grid size={{ xs: 12, sm: 3 }}>
+            <SearchBar />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 5 }}>
+            <Filters />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 2 }}>
+            <SortSelect />
+          </Grid>
+          <Grid
+            size={{ xs: 12, sm: 2 }}
+            sx={{ textAlign: { xs: "center", sm: "left" } }}
+          >
+            {(selectedGenres.length > 0 ||
+              language !== "en" ||
+              sortBy !== DEFAULT_SORT_BY ||
+              searchTerm != "") && (
+              <Typography
+                variant="body2"
+                color="primary"
+                sx={{ cursor: "pointer", textDecoration: "underline" }}
+                onClick={resetFilters}
+              >
+                Clear Filters
+              </Typography>
+            )}
+          </Grid>
+        </Grid>
+        {/* <SearchBar />
         <Filters />
-        <SortSelect />
-        {(selectedGenres.length > 0 ||
+        <SortSelect /> */}
+        {/* {(selectedGenres.length > 0 ||
           language !== "en" ||
           sortBy !== DEFAULT_SORT_BY ||
           searchTerm != "") && (
@@ -66,7 +106,7 @@ const MovieContent: React.FC = () => {
           >
             Clear Filters
           </Typography>
-        )}
+        )} */}
       </Box>
 
       {isLoading ? (

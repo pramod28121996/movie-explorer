@@ -45,8 +45,8 @@ const Filter: React.FC = () => {
   };
 
   return (
-    <Box display="flex" gap={2} flexWrap="wrap">
-      <FormControl size="small" sx={{ minWidth: 260 }}>
+    <Box display="flex" gap={2} sx={{ width: "100%" }}>
+      <FormControl size="small" fullWidth>
         <InputLabel id="genres-label">Genres</InputLabel>
         <Select
           labelId="genres-label"
@@ -74,7 +74,7 @@ const Filter: React.FC = () => {
         </Select>
       </FormControl>
 
-      <FormControl size="small" sx={{ minWidth: 180 }}>
+      <FormControl size="small" fullWidth>
         <InputLabel id="language-label">Language</InputLabel>
         <Select
           labelId="language-label"

@@ -41,8 +41,9 @@ const SearchBar: React.FC = () => {
       size="small"
       placeholder="Search movie by title"
       value={localValue}
-      onChange={(e) => setLocalValue(e.target.value)}      
-      sx={{ minWidth: 280 }}
+      onChange={(e) => setLocalValue(e.target.value)}     
+      fullWidth 
+      // sx={{ minWidth: 280 }}
     />
   );
 };

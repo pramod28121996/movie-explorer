@@ -9,21 +9,26 @@ import {
 } from "@mui/material";
 import { Movie } from "@/types/model/movie";
 import NoMovieImage from "../../assets/images/no-movie-image.jpg";
+import { useRouter } from "next/navigation";
 
 /**
  * MovieCard component to display individual movie details
-*/
+ */
 const MovieCard: React.FC<{ movie: Movie }> = ({ movie }) => {
+  const router = useRouter();
   /**
    * @var poster - URL of the movie poster image or placeholder if not available
    * @image NoMovieImage is used when movie.poster_path is null
-  */
+   */
   const poster = movie.poster_path
     ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
     : NoMovieImage.src;
 
   return (
-    <Card sx={{ height: "100%", display: "flex", flexDirection: "column" }}>
+    <Card
+      sx={{ height: "100%", display: "flex", flexDirection: "column" }}
+      onClick={() => router.push(`/movie-details/${movie.id}`)}
+    >
       <CardMedia
         component="img"
         image={poster}
